@@ -120,13 +120,15 @@ export const SpatialBedsheetStage: React.FC<SpatialBedsheetStageProps> = ({
 
       setActiveImgIdx((prev) => (prev === nextActiveIdx ? prev : nextActiveIdx));
 
-      // Hide cleanly when Brand Film (#film) or Lookbook (#lookbook) occupies center viewport
+      // Hide cleanly when Brand Film (#film), Exploded Anatomy (#exploded-anatomy), or Lookbook occupies center viewport
       let targetOpacity = 1;
-      const filmEl = document.getElementById('film');
-      if (filmEl) {
-        const fr = filmEl.getBoundingClientRect();
-        if (fr.top < vh * 0.65 && fr.bottom > vh * 0.35) {
-          targetOpacity = 0;
+      for (const hideId of ['film', 'exploded-anatomy']) {
+        const el = document.getElementById(hideId);
+        if (el) {
+          const fr = el.getBoundingClientRect();
+          if (fr.top < vh * 0.65 && fr.bottom > vh * 0.35) {
+            targetOpacity = 0;
+          }
         }
       }
       const lastStudio = measured[measured.length - 1];

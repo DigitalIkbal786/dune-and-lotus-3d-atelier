@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Droplets, Leaf, Sparkles, Wind } from 'lucide-react';
+import { Tilt3DCard } from '../components/Tilt3DCard';
 import type { PageRoute } from '../types';
 
 interface CraftPageProps {
@@ -31,14 +32,51 @@ export const CraftPage: React.FC<CraftPageProps> = ({ onNavigate }) => {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="rounded-3xl overflow-hidden border border-white/15 h-[440px]">
+          <Tilt3DCard className="rounded-3xl overflow-hidden border border-white/15 h-[440px]">
             <img
               src="/images/dark-fabric-wave.jpg"
               alt="180 GSM Organic Cotton"
               className="w-full h-full object-cover"
             />
-          </div>
+          </Tilt3DCard>
         </div>
+      </div>
+
+      {/* 3D Macro Detail Duo (Pillow Stitching + Keepsake Pouch) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <Tilt3DCard className="rounded-3xl overflow-hidden border border-white/15 h-80 bg-[#111914]">
+          <img
+            src="/images/pillow-stitching.jpg"
+            alt="Double-stitched flanged pillow corners"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F0C] via-transparent to-transparent" />
+          <div className="absolute bottom-6 left-6 right-6">
+            <div className="text-[10px] uppercase tracking-[0.22em] text-[#E8D5B7]">
+              Tailored Finishing
+            </div>
+            <div className="font-serif-editorial text-2xl text-[#F5EFE6]">
+              Parallel Double-Stitched Flanges
+            </div>
+          </div>
+        </Tilt3DCard>
+
+        <Tilt3DCard className="rounded-3xl overflow-hidden border border-white/15 h-80 bg-[#111914]">
+          <img
+            src="/images/keepsake-pouch.jpg"
+            alt="Reusable cotton keepsake pouch"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F0C] via-transparent to-transparent" />
+          <div className="absolute bottom-6 left-6 right-6">
+            <div className="text-[10px] uppercase tracking-[0.22em] text-[#E8D5B7]">
+              Zero-Plastic Ritual
+            </div>
+            <div className="font-serif-editorial text-2xl text-[#F5EFE6]">
+              Drawstring Cotton Keepsake Pouch
+            </div>
+          </div>
+        </Tilt3DCard>
       </div>
 
       {/* 3 Craft Pillars */}

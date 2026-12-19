@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Mail, MapPin, MessageCircle, Send } from 'lucide-react';
+import { Tilt3DCard } from '../components/Tilt3DCard';
 
 export const ContactPage: React.FC = () => {
   const [name, setName] = useState('');
@@ -29,6 +30,22 @@ export const ContactPage: React.FC = () => {
           </p>
 
           <div className="space-y-4 pt-4">
+            <Tilt3DCard className="rounded-2xl overflow-hidden border border-white/15 h-44 bg-[#111914]">
+              <img
+                src="/images/keepsake-pouch.jpg"
+                alt="Request Physical Cotton Swatch Box"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F0C] via-transparent to-transparent" />
+              <div className="absolute bottom-3.5 left-4">
+                <div className="text-[10px] uppercase tracking-[0.2em] text-[#E8D5B7]">
+                  Complimentary Atelier Service
+                </div>
+                <div className="text-sm font-medium text-[#F5EFE6]">
+                  Physical 180 GSM Swatch Box
+                </div>
+              </div>
+            </Tilt3DCard>
             <div className="glass-obsidian rounded-2xl p-4 flex items-center gap-4">
               <Mail className="w-5 h-5 text-[#E8D5B7]" />
               <div>

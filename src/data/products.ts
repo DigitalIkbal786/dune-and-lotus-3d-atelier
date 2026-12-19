@@ -104,8 +104,8 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     image: '/images/hero-rainforest.jpg',
     gallery: [
       '/images/hero-rainforest.jpg',
-      '/images/dark-hero-packshot.jpg',
-      '/images/bedroom-terracotta.jpg',
+      '/images/pillow-stitching.jpg',
+      '/images/keepsake-pouch.jpg',
     ],
     swatchId: 'terracotta-earth',
     feel: 'Silky, warm & fluidly draped',
@@ -177,11 +177,11 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     price: 2500,
     description:
       'Our lightest 160 GSM matte percale engineered for peak summer breathability. Naturally thermoregulating 100% long-staple cotton.',
-    image: '/images/dark-editorial-bed.jpg',
+    image: '/images/evening-sanctuary.jpg',
     gallery: [
+      '/images/evening-sanctuary.jpg',
       '/images/dark-editorial-bed.jpg',
-      '/images/cotton-weave.jpg',
-      '/images/folded-set-studio.jpg',
+      '/images/keepsake-pouch.jpg',
     ],
     swatchId: 'monsoon-slate',
     feel: 'Featherlight, cool & breathable',

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Check, Heart, ShieldCheck, ShoppingBag, Truck } from 'lucide-react';
+import { ArrowLeft, Check, Heart, Moon, ShieldCheck, ShoppingBag, Sun, Sunrise, Truck } from 'lucide-react';
 import { CATALOG_PRODUCTS, SIZES, SWATCHES } from '../data/products';
 import type { SizeOption, SwatchOption } from '../data/products';
 import { WeaveLoupe } from '../components/WeaveLoupe';
+import { Tilt3DCard } from '../components/Tilt3DCard';
+import type { LightingMood } from '../components/SpatialBedsheetStage';
 import type { PageRoute } from '../types';
 
 interface ProductDetailPageProps {
@@ -26,7 +28,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const [activeImage, setActiveImage] = useState(product.gallery[0]);
   const [selectedSwatch, setSelectedSwatch] = useState<SwatchOption>(initialSwatch);
   const [selectedSize, setSelectedSize] = useState<SizeOption>(SIZES[0]);
+  const [lightingMood, setLightingMood] = useState<LightingMood>('morning');
   const [activeTab, setActiveTab] = useState<'included' | 'care' | 'sizing'>('included');
+
+  const lightingFilter =
+    lightingMood === 'morning'
+      ? 'brightness(1.06) contrast(1.04) sepia(0.08)'
+      : lightingMood === 'daylight'
+        ? 'brightness(1.12) contrast(1.02) saturate(0.95)'
+        : 'brightness(0.9) contrast(1.12) sepia(0.18)';
 
   const finalPrice = product.price + (selectedSize.price - SIZES[0].price) + selectedSwatch.priceOffset;
   const isSaved = wishlist.includes(product.id);
@@ -42,18 +52,19 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       </button>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Left: Multi-Image Gallery + Weave Loupe */}
+        {/* Left: 3D Tilt Multi-Image Gallery + Weave Loupe */}
         <div className="lg:col-span-7 space-y-5">
-          <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-[#111914] h-[420px] sm:h-[520px]">
+          <Tilt3DCard className="rounded-3xl overflow-hidden border border-white/15 bg-[#111914] h-[420px] sm:h-[520px]">
             <img
               src={activeImage}
               alt={product.title}
-              className="w-full h-full object-cover"
+              style={{ filter: lightingFilter }}
+              className="w-full h-full object-cover transition-[filter] duration-500"
             />
             <span className="absolute top-5 left-5 bg-[#0A0F0C]/80 backdrop-blur-md border border-[#E8D5B7]/30 text-[#E8D5B7] text-[10px] uppercase tracking-[0.22em] px-3.5 py-1.5 rounded-full">
               {product.collection} • {product.gsm}
             </span>
-          </div>
+          </Tilt3DCard>
 
           <div className="grid grid-cols-3 gap-4">
             {product.gallery.map((imgUrl, idx) => (
@@ -133,6 +144,34 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   {selectedSwatch.id === s.id && (
                     <Check className={`w-4 h-4 ${s.id === 'lotus-cream' ? 'text-black' : 'text-white'}`} />
                   )}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Room Lighting Simulator */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between text-xs">
+              <span className="uppercase tracking-[0.18em] text-[#9CA39B]">Room Lighting</span>
+              <span className="text-[#E8D5B7] capitalize">{lightingMood} Light</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { id: 'morning' as const, label: 'Morning Sun', Icon: Sunrise },
+                { id: 'daylight' as const, label: 'Soft Daylight', Icon: Sun },
+                { id: 'evening' as const, label: 'Evening Warmth', Icon: Moon },
+              ].map(({ id, label, Icon }) => (
+                <button
+                  key={id}
+                  onClick={() => setLightingMood(id)}
+                  className={`py-2.5 px-2 rounded-xl text-[11px] flex items-center justify-center gap-1.5 transition cursor-pointer border ${
+                    lightingMood === id
+                      ? 'bg-[#E8D5B7]/20 text-[#E8D5B7] border-[#E8D5B7]'
+                      : 'bg-white/5 text-[#9CA39B] border-white/10 hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{label}</span>
                 </button>
               ))}
             </div>

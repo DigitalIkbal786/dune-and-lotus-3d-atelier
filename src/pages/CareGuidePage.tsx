@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, Ruler, Sparkles } from 'lucide-react';
+import { Tilt3DCard } from '../components/Tilt3DCard';
 import { FAQS, SIZES } from '../data/products';
 
 export const CareGuidePage: React.FC = () => {
@@ -70,7 +71,22 @@ export const CareGuidePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl bg-white/5 border border-[#E8D5B7]/30 p-6 space-y-2">
+        <div className="lg:col-span-5 rounded-2xl bg-white/5 border border-[#E8D5B7]/30 p-6 space-y-4">
+          {/* Live 3D Isometric Mattress Fit Visualizer */}
+          <div className="h-32 flex items-center justify-center" style={{ perspective: '700px' }}>
+            <div
+              className="rounded-2xl border-2 border-[#E8D5B7] bg-gradient-to-br from-[#A85D3B]/45 to-[#E8D5B7]/20 shadow-[0_20px_35px_rgba(0,0,0,0.65)] transition-all duration-300 flex items-center justify-center"
+              style={{
+                width: `${Math.round(110 + (mattressWidth - 48) * 2.2)}px`,
+                height: `${Math.round(52 + mattressDepth * 2.4)}px`,
+                transform: 'rotateX(48deg) rotateZ(-22deg)',
+              }}
+            >
+              <span className="text-[10px] uppercase tracking-widest text-[#F5EFE6] font-semibold">
+                {mattressWidth}&quot; × {mattressDepth}&quot;
+              </span>
+            </div>
+          </div>
           <div className="text-[11px] uppercase tracking-[0.22em] text-[#E8D5B7]">
             Recommended Fit
           </div>
@@ -94,11 +110,11 @@ export const CareGuidePage: React.FC = () => {
           { step: '03', title: 'Line Dry in Shade', desc: 'Preserve rich earth pigments by drying away from harsh midday direct sun.' },
           { step: '04', title: 'Warm Steam Press', desc: 'Light steam while slightly damp brings out the luminous sateen finish.' },
         ].map((item) => (
-          <div key={item.step} className="glass-obsidian rounded-2xl p-6 space-y-2.5">
+          <Tilt3DCard key={item.step} className="glass-obsidian rounded-2xl p-6 space-y-2.5">
             <div className="font-serif-editorial text-3xl text-[#E8D5B7]">{item.step}</div>
             <div className="font-medium text-base text-[#F5EFE6]">{item.title}</div>
             <p className="text-xs text-[#9CA39B] leading-relaxed">{item.desc}</p>
-          </div>
+          </Tilt3DCard>
         ))}
       </div>
 

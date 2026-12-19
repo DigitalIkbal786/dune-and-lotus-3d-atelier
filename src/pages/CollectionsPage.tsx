@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, Heart, ShoppingBag, SlidersHorizontal } from 'lucide-react';
 import { CATALOG_PRODUCTS, SIZES, SWATCHES } from '../data/products';
 import type { CatalogProduct, SizeOption, SwatchOption } from '../data/products';
+import { Tilt3DCard } from '../components/Tilt3DCard';
 import type { PageRoute } from '../types';
 
 interface CollectionsPageProps {
@@ -110,7 +111,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
         {filtered.map((product) => {
           const isSaved = wishlist.includes(product.id);
           return (
-            <div
+            <Tilt3DCard
               key={product.id}
               className="glass-obsidian rounded-3xl overflow-hidden group flex flex-col justify-between hover:border-[#E8D5B7]/40 transition"
             >
@@ -183,7 +184,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                   </div>
                 </div>
               </div>
-            </div>
+            </Tilt3DCard>
           );
         })}
       </div>

@@ -192,6 +192,21 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               </div>
             ))}
           </div>
+          <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+            <img
+              src="/images/keepsake-pouch.jpg"
+              alt="Complimentary Keepsake Pouch"
+              className="w-12 h-12 rounded-xl object-cover"
+            />
+            <div>
+              <div className="text-xs font-medium text-[#F5EFE6]">
+                Plastic-Free Keepsake Pouch Included
+              </div>
+              <div className="text-[11px] text-[#9CA39B]">
+                Pre-washed &amp; sealed with botanical wax
+              </div>
+            </div>
+          </div>
           <div className="flex justify-between text-xs text-[#9CA39B]">
             <span>Pan-India Express Shipping</span>
             <span className="text-[#E8D5B7]">FREE</span>
